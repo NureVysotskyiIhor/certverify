@@ -1,0 +1,40 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 17
+skinparam nodesep 22
+skinparam ranksep 34
+skinparam component {
+  BackgroundColor #F6F9FC
+  BorderColor #4A5A6A
+}
+skinparam packageStyle rectangle
+package "Браузер" {
+  [Вебінтерфейс\nReact, ethers] as Web
+  [MetaMask] as Wallet
+}
+package "Ланцюг Ethereum (Sepolia)" #EAF4EE {
+  [InstitutionRegistry] as Reg
+  [CertificateToken] as Cert
+  [VerificationJournal] as Jour
+}
+package "Сервер (Python)" #FBF3E6 {
+  [REST API\nFastAPI] as Api
+  [Сервіс-оракул] as Orc
+  [Модель\nвиявлення правок] as Model
+}
+package "Сховище поза ланцюгом" #F3EEF8 {
+  database "PostgreSQL\nскани (30 днів), звіти,\nчерга оракула" as Db
+}
+Web --> Wallet : підпис транзакцій
+Wallet --> Jour : createRequest,\ngiveConsent, submitScan
+Wallet --> Cert : issue, revoke
+Wallet --> Reg : accredit, suspend
+Web --> Api : завантаження скана,\nотримання звіту
+Cert --> Reg : isAccredited
+Jour --> Cert : ownerOf, certificateOf
+Jour ..> Orc : подія ScanSubmitted
+Orc --> Jour : submitVerdict
+Orc --> Model : predict
+Api --> Db
+Orc --> Db
+@enduml

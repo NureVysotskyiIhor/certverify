@@ -1,0 +1,33 @@
+@startuml
+!include style.iuml
+actor "Заклад освіти" as I
+actor "Власник" as H
+actor "Роботодавець" as E
+participant "Вебінтерфейс" as W
+participant "InstitutionRegistry" as R #EAF4EE
+participant "CertificateToken" as C #EAF4EE
+participant "VerificationJournal" as J #EAF4EE
+I -> W : вибирає файл сертифіката
+W -> W : SHA-256 файлу
+I -> C : issue(holder, scanHash)
+C -> R : isAccredited(institution)
+R --> C : true
+C -->> W : CertificateIssued(tokenId)
+== Запит на перевірку ==
+E -> J : createRequest(tokenId, purposeHash)
+J -->> W : RequestCreated
+H -> J : giveConsent(requestId)
+J -->> W : ConsentGiven
+E -> W : завантажує скан
+W -> W : SHA-256 файлу
+E -> J : submitScan(requestId, scanHash)
+J -> C : certificateOf(tokenId)
+C --> J : issuer, revoked, scanHash
+alt сертифікат відкликано
+  J -->> W : RequestCompleted(Revoked)
+else хеші збігаються
+  J -->> W : RequestCompleted(Verified)
+else хеші різні
+  J -->> W : ScanSubmitted, далі діаграма аналізу
+end
+@enduml

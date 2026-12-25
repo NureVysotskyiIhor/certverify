@@ -1,0 +1,43 @@
+{
+  "name": "certverify-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "fuzz": "node node_modules/@foundry-rs/forge/bin.mjs test",
+    "gas": "hardhat run scripts/gas-report.ts",
+    "cost": "hardhat run scripts/cost.ts",
+    "integrity": "hardhat run scripts/integrity.ts",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "seed:local": "hardhat run scripts/seed.ts --network localhost",
+    "scenario:local": "hardhat run scripts/scenario.ts --network localhost",
+    "oracle:local": "hardhat run scripts/oracle-stub.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "verify:sepolia": "hardhat run scripts/verify.ts --network sepolia",
+    "seed:sepolia": "hardhat run scripts/seed.ts --network sepolia",
+    "scenario:sepolia": "hardhat run scripts/scenario.ts --network sepolia",
+    "oracle:sepolia": "hardhat run scripts/oracle-stub.ts --network sepolia",
+    "typecheck": "tsc --noEmit",
+    "model:local": "hardhat run scripts/register-model.ts --network localhost",
+    "oracle:setup:local": "hardhat run scripts/oracle-setup.ts --network localhost",
+    "model:sepolia": "hardhat run scripts/register-model.ts --network sepolia",
+    "oracle:setup:sepolia": "hardhat run scripts/oracle-setup.ts --network sepolia",
+    "latency:local": "hardhat run scripts/latency.ts --network localhost",
+    "latency:sepolia": "hardhat run scripts/latency.ts --network sepolia",
+    "latency:blocks": "hardhat run scripts/latency-blocks.ts --network localhost",
+    "gas:growth": "hardhat run scripts/gas-growth.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@foundry-rs/forge": "^1.7.1",
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^18.0.10",
+    "hardhat": "^2.30.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

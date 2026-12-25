@@ -1,0 +1,74 @@
+{
+  "prices": {
+    "ethUsd": 1572.58,
+    "ethSource": "https://www.bitcoin.com/price/ethereum/, 24.12.2026 09:56 UTC",
+    "l1Normal": {
+      "gwei": 1.053,
+      "source": "https://ycharts.com/indicators/ethereum_average_gas_price, середня за 12.12.2026"
+    },
+    "l1High": {
+      "gwei": 8.321,
+      "source": "https://ycharts.com/indicators/ethereum_average_gas_price, середня за 04.12.2026"
+    },
+    "arbitrum": {
+      "gwei": 0.02,
+      "source": "https://chaingate.dev/gas-tracker, базова ціна, грудень 2026"
+    }
+  },
+  "rows": [
+    {
+      "name": "issue",
+      "gas": 135418,
+      "bytes": 177,
+      "normal": 0.22424228727731996,
+      "high": 1.77200386745924,
+      "l2Execution": 0.0042591127688,
+      "l2DataMax": 0.00468958452768
+    },
+    {
+      "name": "createRequest",
+      "gas": 81801,
+      "bytes": 177,
+      "normal": 0.13545646325874,
+      "high": 1.07040192856218,
+      "l2Execution": 0.0025727723315999997,
+      "l2DataMax": 0.00468958452768
+    },
+    {
+      "name": "giveConsent",
+      "gas": 38478,
+      "bytes": 143,
+      "normal": 0.06371674910172,
+      "high": 0.50350149029004,
+      "l2Execution": 0.0012101946648000001,
+      "l2DataMax": 0.0037887603811199997
+    },
+    {
+      "name": "submitScan (хеш інший)",
+      "gas": 66538,
+      "bytes": 177,
+      "normal": 0.11018205342612,
+      "high": 0.8706788856208401,
+      "l2Execution": 0.0020927265608,
+      "l2DataMax": 0.00468958452768
+    },
+    {
+      "name": "submitVerdict",
+      "gas": 62694,
+      "bytes": 305,
+      "normal": 0.10381667103755998,
+      "high": 0.82037846125692,
+      "l2Execution": 0.0019718266104000004,
+      "l2DataMax": 0.0080809224912
+    }
+  ],
+  "total": {
+    "name": "разом",
+    "gas": 384929,
+    "bytes": 979,
+    "normal": 0.6374142241014599,
+    "high": 5.0369646331892195,
+    "l2Execution": 0.012106632936400002,
+    "l2DataMax": 0.025938436455360002
+  }
+}

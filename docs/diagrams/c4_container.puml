@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+skinparam dpi 150
+Person(user, "Користувач", "Заклад, власник, роботодавець, акредитатор")
+System_Ext(wallet, "MetaMask", "Ключі та підписи")
+System_Boundary(system, "Система перевірки сертифікатів") {
+  Container(web, "Вебінтерфейс", "React, TypeScript, ethers", "Екрани ролей, статуси транзакцій, аудит")
+  Container(app, "Серверний застосунок", "Python, FastAPI", "Приймає скани, віддає звіти; у ньому працюють оракул і модель")
+  ContainerDb(db, "База даних", "PostgreSQL", "Подані скани (30 днів), звіти моделі, черга подій оракула")
+  Container(contracts, "Смарт-контракти", "Solidity, Ethereum Sepolia", "Реєстр закладів, сертифікати, журнал перевірок")
+}
+Rel(user, web, "Працює", "HTTPS")
+Rel(web, wallet, "Просить підпис", "EIP-1193")
+Rel(wallet, contracts, "Транзакції користувача", "JSON-RPC")
+Rel(web, contracts, "Читає стан і події", "JSON-RPC")
+Rel(web, app, "Скани, звіти", "HTTPS, JSON")
+Rel(app, db, "Читає, пише", "SQL")
+Rel(app, contracts, "Події, submitVerdict", "JSON-RPC")
+@enduml

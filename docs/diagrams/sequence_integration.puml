@@ -1,0 +1,40 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 16
+skinparam ParticipantPadding 0
+actor "Роботодавець" as E
+participant "Веб-\nінтерфейс" as W
+participant "REST\nAPI" as A #FBF3E6
+database "Postgre-\nSQL" as D #F3EEF8
+participant "Verification\nJournal" as J #EAF4EE
+participant "Оракул" as O #FBF3E6
+participant "Модель" as M #FBF3E6
+E -> W : вибирає скан
+W -> E : підпис у MetaMask
+W -> A : POST /requests/{id}/scan\nпідпис, файл
+A -> J : getRequest, ownerOf
+A -> A : адреса = роботодавець,\nстан Consented
+A -> D : скан, SHA-256
+A --> W : SHA-256
+W -> J : submitScan(requestId, scanHash)
+loop кожні 5 секунд
+  O -> J : нові події ScanSubmitted
+  O -> D : черга та номер блоку,\nодна транзакція
+end
+O -> J : стан Analyzing?\nверсія моделі за хешем
+O -> D : скан
+O -> O : SHA-256 = scanHash
+O -> M : analyse(скан)
+M --> O : ймовірність, ділянки,\nчинники
+O -> D : звіт
+O -> J : submitVerdict(...)
+alt мережа недоступна
+  O -> D : повтор через 5, 10, 20 с
+else прийнято
+  J -->> W : VerdictSubmitted
+end
+W -> A : GET report, scan\nпідпис
+A --> W : звіт, скан
+W -> W : хеші = reportHash,\nscanHash
+W --> E : рішення і ділянка
+@enduml

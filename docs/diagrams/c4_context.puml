@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+skinparam dpi 150
+Person(institution, "Заклад освіти", "Видає та відкликає сертифікати")
+Person(holder, "Власник сертифіката", "Дозволяє або забороняє перевірку")
+Person(employer, "Роботодавець", "Перевіряє скан сертифіката")
+Person(accreditor, "Акредитатор", "Визначає, які заклади мають право видавати")
+System(system, "Система перевірки сертифікатів", "Зберігає хеші в ланцюгу, шукає сліди правок на сканах, веде журнал")
+System_Ext(ethereum, "Ethereum Sepolia", "Виконує контракти, зберігає записи")
+System_Ext(wallet, "MetaMask", "Зберігає ключі, підписує транзакції")
+Rel(institution, system, "Видає сертифікати", "HTTPS")
+Rel(holder, system, "Надає згоду", "HTTPS")
+Rel(employer, system, "Подає скан, отримує висновок", "HTTPS")
+Rel(accreditor, system, "Акредитує заклади", "HTTPS")
+Rel(system, wallet, "Просить підписати транзакцію", "EIP-1193")
+Rel(wallet, ethereum, "Надсилає транзакції", "JSON-RPC")
+Rel(system, ethereum, "Читає події, записує рішення моделі", "JSON-RPC")
+@enduml

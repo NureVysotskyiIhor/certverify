@@ -1,0 +1,44 @@
+# Запуск усієї системи: docker compose up --build
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: certverify
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-certverify-local}
+      POSTGRES_DB: certverify
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U certverify"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NETWORK: ${NETWORK:-sepolia}
+      RPC_URL: ${SEPOLIA_RPC_URL:-}
+      SEPOLIA_GAS_PRICE_GWEI: ${SEPOLIA_GAS_PRICE_GWEI:-0.05}
+      ORACLE_PRIVATE_KEY: ${ORACLE_PRIVATE_KEY:?Заповніть ORACLE_PRIVATE_KEY у файлі .env}
+      DATABASE_URL: postgresql://certverify:${DB_PASSWORD:-certverify-local}@db:5432/certverify
+      SCAN_RETENTION_DAYS: ${SCAN_RETENTION_DAYS:-30}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-10}
+      MODEL_DIR: ${MODEL_DIR:-ml/models}
+      WEB_ORIGIN: http://localhost:8080
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    depends_on: [app]
+    ports:
+      - "8080:80"
+
+volumes:
+  data:

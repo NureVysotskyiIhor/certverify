@@ -1,0 +1,108 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 13
+skinparam classAttributeIconSize 0
+hide circle
+class InstitutionRegistry {
+  +ACCREDITOR_ROLE: bytes32
+  -institutions: mapping(address => Institution)
+  ..
+  +accredit(institution, until, profileHash) <<onlyRole>>
+  +suspend(institution) <<onlyRole>>
+  +resume(institution) <<onlyRole>>
+  +revokeAccreditation(institution) <<onlyRole>>
+  +isAccredited(institution): bool
+  +institutionOf(institution): Institution
+  ..
+  event InstitutionAccredited
+  event InstitutionStatusChanged
+}
+class CertificateToken {
+  +PAUSER_ROLE: bytes32
+  +registry: IInstitutionRegistry
+  +certificateCount: uint256
+  -certificates: mapping(uint256 => Certificate)
+  +tokenByScan: mapping(bytes32 => uint256)
+  ..
+  +issue(holder, scanHash): uint256 <<whenNotPaused>>
+  +revoke(tokenId, reasonHash)
+  +certificateOf(tokenId): Certificate
+  +locked(tokenId): bool
+  +pause(), unpause() <<onlyRole>>
+  ..
+  event CertificateIssued
+  event CertificateRevoked
+}
+class VerificationJournal {
+  +ORACLE_ROLE, MODEL_ADMIN_ROLE, PAUSER_ROLE
+  +certificates: ICertificateToken
+  +requestCount: uint256
+  +modelCount: uint32
+  -requests: mapping(uint256 => Request)
+  -models: mapping(uint32 => Model)
+  ..
+  +createRequest(tokenId, purposeHash): uint256 <<whenNotPaused>>
+  +giveConsent(requestId) <<whenNotPaused>>
+  +decline(requestId)
+  +withdrawConsent(requestId)
+  +submitScan(requestId, scanHash) <<whenNotPaused>>
+  +submitVerdict(requestId, tampered, scoreBps,
+     modelVersion, inputHash, reportHash)
+     <<onlyRole, whenNotPaused>>
+  +expire(requestId)
+  +registerModel(modelHash, uri): uint32 <<onlyRole>>
+  +deactivateModel(version) <<onlyRole>>
+  +replaceOracle(oldOracle, newOracle) <<onlyRole>>
+  +getRequest(requestId): Request
+  +getRequests(firstId, limit): Request[]
+  +getModel(version): Model
+  +pause(), unpause() <<onlyRole>>
+  ..
+  event RequestCreated, ConsentGiven, RequestDeclined
+  event ScanSubmitted, RequestCompleted, VerdictSubmitted
+  event RequestExpired, ModelRegistered, ModelDeactivated
+  event OracleReplaced
+}
+class Institution <<struct>> {
+  status: Status
+  accreditedUntil: uint40
+  profileHash: bytes32
+}
+class Certificate <<struct>> {
+  issuer: address
+  issuedAt: uint40
+  revoked: bool
+  scanHash: bytes32
+}
+class Request <<struct>> {
+  employer: address
+  deadline: uint40
+  state: State
+  scoreBps: uint16
+  modelVersion: uint32
+  tokenId: uint256
+  scanHash: bytes32
+  reportHash: bytes32
+}
+class Model <<struct>> {
+  registeredAt: uint40
+  active: bool
+  modelHash: bytes32
+  uri: string
+}
+class AccessControl <<OpenZeppelin>>
+class Pausable <<OpenZeppelin>>
+class "ERC721\nIERC5192" as Erc <<OpenZeppelin, EIP>>
+AccessControl <|-- InstitutionRegistry
+AccessControl <|-- CertificateToken
+AccessControl <|-- VerificationJournal
+Pausable <|-- CertificateToken
+Pausable <|-- VerificationJournal
+Erc <|-- CertificateToken
+CertificateToken --> InstitutionRegistry : isAccredited
+VerificationJournal --> CertificateToken : ownerOf,\ncertificateOf
+InstitutionRegistry *-- Institution
+CertificateToken *-- Certificate
+VerificationJournal *-- Request
+VerificationJournal *-- Model
+@enduml

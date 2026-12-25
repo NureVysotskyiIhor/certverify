@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+hide empty description
+skinparam state {
+  BackgroundColor #F6F9FC
+  BorderColor #4A5A6A
+}
+state "Requested\nочікує згоди" as Requested
+state "Consented\nзгоду надано" as Consented
+state "Analyzing\nаналіз моделлю" as Analyzing
+state "Declined\nвідмовлено" as Declined #F9E9E6
+state "Verified\nхеш збігся" as Verified #EAF4EE
+state "Revoked\nсертифікат відкликано" as RevokedS #F9E9E6
+state "Clean\nслідів правки немає" as Clean #FBF3E6
+state "Suspicious\nзнайдено правку" as Suspicious #F9E9E6
+state "Expired\nстрок минув" as Expired #EEEEEE
+[*] --> Requested : createRequest
+Requested --> Consented : giveConsent
+Requested --> Declined : decline
+Consented --> Declined : withdrawConsent
+Consented --> Verified : submitScan\n[хеш збігся]
+Consented --> RevokedS : submitScan\n[відкликано]
+Consented --> Analyzing : submitScan\n[хеш інший]
+Analyzing --> Clean : submitVerdict\n[tampered = false]
+Analyzing --> Suspicious : submitVerdict\n[tampered = true]
+Requested --> Expired : expire
+Consented --> Expired : expire
+Analyzing --> Expired : expire
+@enduml

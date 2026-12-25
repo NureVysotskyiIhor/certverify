@@ -1,0 +1,75 @@
+@startuml
+left to right direction
+skinparam nodesep 14
+skinparam ranksep 28
+!include style.iuml
+skinparam defaultFontSize 18
+hide <<tier>> stereotype
+skinparam usecase {
+  BackgroundColor #F6F9FC
+  BorderColor #4A5A6A
+}
+skinparam rectangle<<tier>> {
+  borderStyle dashed
+  borderColor #CBD5E1
+  backgroundColor #FFFFFF
+  fontColor #64748B
+  fontSize 16
+}
+actor "Акредитатор" as Accreditor
+actor "Заклад освіти" as Institution
+actor "Власник\nсертифіката" as Holder
+actor "Роботодавець" as Employer
+actor "Адміністратор" as Admin
+actor "Сервіс-оракул" as Oracle <<system>>
+
+rectangle "Система перевірки сертифікатів" as SystemBoundary {
+  rectangle "Базові дії" as Col1 <<tier>> {
+    usecase "Керувати\nакредитацією" as UC_Accredit
+    usecase "Видати\nсертифікат" as UC_Issue
+    usecase "Відкликати\nсертифікат" as UC_Revoke
+    usecase "Відповісти на\nзапит згоди" as UC_Consent
+    usecase "Перевірити\nсертифікат" as UC_Verify
+    usecase "Переглянути\nжурнал перевірок" as UC_Audit
+    usecase "Керувати моделями\nй оракулом" as UC_Models
+  }
+  rectangle "Розширення" as Col2 <<tier>> {
+    usecase "Скасувати згоду" as UC_Withdraw
+    usecase "Проаналізувати\nскан моделлю" as UC_Analyze
+  }
+  rectangle "Включені кроки" as Col3 <<tier>> {
+    usecase "Перевірити\nакредитацію" as UC_CheckAcc
+    usecase "Обчислити\nхеш скана" as UC_Hash
+    usecase "Записати рішення\nв ланцюг" as UC_Record
+  }
+}
+Accreditor -- UC_Accredit
+Institution -- UC_Issue
+Institution -- UC_Revoke
+Holder -- UC_Consent
+Holder -- UC_Audit
+Employer -- UC_Verify
+Employer -- UC_Audit
+Admin -- UC_Models
+
+UC_Issue ..> UC_CheckAcc : <<include>>
+UC_Issue ..> UC_Hash : <<include>>
+UC_Verify ..> UC_Hash : <<include>>
+UC_Analyze ..> UC_Record : <<include>>
+UC_Consent <.. UC_Withdraw : <<extend>>
+note on link
+  condition:
+  [скан ще не подано]
+  extension point:
+  Після згоди
+end note
+UC_Verify <.. UC_Analyze : <<extend>>
+note on link
+  condition:
+  [хеш не збігся]
+  extension point:
+  Звірка хешу
+end note
+UC_Analyze -- Oracle
+UC_Record -- Oracle
+@enduml

@@ -1,0 +1,37 @@
+[
+  {
+    "action": "createRequest: запит роботодавця",
+    "gas": 259341,
+    "hash": "0x624f871e60164d294d685334d9a80aeee47271600d0c36df2375ee4699f6563c"
+  },
+  {
+    "action": "giveConsent: згода власника",
+    "gas": 40078,
+    "hash": "0x35e7848ba97f43332bc0240b83301a57f7b96535592e858d981e2a2001c9e688"
+  },
+  {
+    "action": "submitScan: хеш скана",
+    "gas": 155829,
+    "hash": "0x280262df6aa4f539e45e42c73086305412b61e0328b4da5955d280b8c5b7923b"
+  },
+  {
+    "action": "createRequest: запит роботодавця",
+    "gas": 259341,
+    "hash": "0x80d754db6b02888bc43d0ba73de1289f7123fdb4de94e3e48c9cd62ce9848785"
+  },
+  {
+    "action": "giveConsent: згода власника",
+    "gas": 40078,
+    "hash": "0xe34f159e56a88197c256e1ecdbed7398562c7ba82bca1b82ec88904f9d43a95f"
+  },
+  {
+    "action": "submitScan: хеш скана",
+    "gas": 156070,
+    "hash": "0x0f15b14330860e6dd8fbd7d7aeb26522d315c5bfc8a8052b187c71c5f35d6a02"
+  },
+  {
+    "action": "submitVerdict: рішення оракула",
+    "gas": 151826,
+    "hash": "0x8ccbfef17f141df884d3555cf1341d00d30363a8a2b8535b4cc6f13a7ce5626a"
+  }
+]

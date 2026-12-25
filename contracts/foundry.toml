@@ -1,0 +1,22 @@
+# Foundry використовується лише для фазинг-тестів та інваріантів, решта тестів – у Hardhat
+[profile.default]
+src = "src"
+test = "test/foundry"
+out = "out-forge"
+cache_path = "cache-forge"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/=node_modules/@openzeppelin/"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+gas_limit = "18446744073709551615"
+optimizer = true
+optimizer_runs = 1000
+
+[fuzz]
+runs = 1000
+seed = "0x7535"
+
+[invariant]
+runs = 60
+depth = 400
+fail_on_revert = true

@@ -1,0 +1,11 @@
+skinparam shadowing false
+skinparam defaultFontName Liberation Serif
+skinparam defaultFontSize 14
+skinparam ArrowColor #333333
+skinparam roundCorner 6
+skinparam dpi 170
+skinparam class { 
+  BackgroundColor #F6F9FC
+  BorderColor #4A5A6A
+  HeaderBackgroundColor #E3ECF5
+}

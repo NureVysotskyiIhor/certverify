@@ -1,0 +1,27 @@
+{
+  "files": {
+    "boosting.pkl": "0x2726a84e781b07cc2f88e384a128f2f2c78dcbd596fd7b63c1ae3f128948af2d",
+    "cnn.onnx": "0x317b10847c4ff4f8e2e674a85dccce7555909420e967c90b9ea8fce858dc660f"
+  },
+  "weights": [
+    -1.9594198599952366,
+    0.5601953558041477,
+    0.5489044747479829
+  ],
+  "threshold": 0.5825695651657302,
+  "level": 0.45000000000000007,
+  "uri": "ml/models/MODEL_CARD.md",
+  "card": {
+    "name": "certverify-detector",
+    "metrics": {
+      "f1": 0.8444,
+      "precision": 0.9157,
+      "recall": 0.7835,
+      "roc_auc": 0.9504,
+      "pr_auc": 0.9315,
+      "false_alarms": 0.035
+    },
+    "iou": 0.6677
+  },
+  "hash": "0xe472aabd421d06f99daf877e22592fb0f01ef41d1dfc8aa682ecab19768ba2fa"
+}

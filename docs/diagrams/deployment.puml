@@ -1,0 +1,44 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 17
+skinparam nodesep 14
+skinparam ranksep 34
+skinparam node {
+  BackgroundColor #F6F9FC
+  BorderColor #4A5A6A
+}
+node "Комп'ютер користувача" {
+  node "Браузер" {
+    artifact "Вебінтерфейс" as Web
+    artifact "MetaMask" as MM
+  }
+}
+node "Сервер, Docker Compose" as Srv {
+  node "контейнер web: nginx" as Ng {
+    artifact "збірка React" as Dist
+  }
+  node "контейнер app: Python 3.13" as App {
+    artifact "FastAPI" as Api
+    artifact "сервіс-оракул" as Orc
+    artifact "model.onnx" as Mod
+  }
+  node "контейнер db: PostgreSQL 17" as Pg {
+    database "certverify" as Db
+  }
+}
+cloud "Мережа Sepolia" {
+  node "Вузол RPC" as Rpc
+  artifact "InstitutionRegistry" as C1
+  artifact "CertificateToken" as C2
+  artifact "VerificationJournal" as C3
+}
+Web --> Ng : HTTPS
+Web --> Api : HTTPS, JSON
+MM --> Rpc : JSON-RPC
+Orc --> Rpc : JSON-RPC,\nключ оракула з .env
+Api --> Db : SQL
+Orc --> Db : SQL
+Rpc --> C1
+Rpc --> C2
+Rpc --> C3
+@enduml

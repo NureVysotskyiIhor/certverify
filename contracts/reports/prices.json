@@ -1,0 +1,8 @@
+{
+  "ethUsd": 1572.58,
+  "ethSource": "https://www.bitcoin.com/price/ethereum/, 24.12.2026 09:56 UTC",
+  "l1Normal": { "gwei": 1.053, "source": "https://ycharts.com/indicators/ethereum_average_gas_price, середня за 12.12.2026" },
+  "l1High": { "gwei": 8.321, "source": "https://ycharts.com/indicators/ethereum_average_gas_price, середня за 04.12.2026" },
+  "arbitrum": { "gwei": 0.02, "source": "https://chaingate.dev/gas-tracker, базова ціна, грудень 2026" },
+  "server": { "eurMonth": 8.99, "usdPerEur": 1.18, "source": "https://www.bitdoze.com/hetzner-cloud-cost-optimized-plans/, Hetzner CX33 (4 vCPU, 8 ГБ) та IPv4, ціни з 15.06.2026 без ПДВ; курс із https://betterstack.com/community/guides/web-servers/hetzner-cloud-review/" }
+}

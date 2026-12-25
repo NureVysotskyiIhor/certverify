@@ -1,0 +1,32 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 16
+skinparam ParticipantPadding 0
+actor "Роботодавець" as E
+participant "Веб-\nінтерфейс" as W
+participant "REST\nAPI" as A #FBF3E6
+participant "Сховище" as S #F3EEF8
+participant "Verification\nJournal" as J #EAF4EE
+participant "Сервіс-\nоракул" as O #FBF3E6
+participant "Модель" as M #FBF3E6
+E -> W : вибирає файл скана
+W -> A : POST /requests/{id}/scan
+A -> S : зберегти файл\nі SHA-256
+A --> W : прийнято
+E -> J : submitScan(requestId, scanHash)
+J -->> O : ScanSubmitted\n(requestId, scanHash)
+O -> S : цю подію\nоброблено?
+S --> O : ні
+O -> S : прочитати скан
+O -> O : SHA-256 файлу = scanHash?
+O -> M : predict(scan)
+M --> O : ймовірність,\nкарта змін,\nчинники
+O -> S : зберегти звіт
+O -> J : submitVerdict(requestId,\ntampered, scoreBps,\nmodelVersion, inputHash,\nreportHash)
+J -> J : роль, стан, версія,\ninputHash = scanHash
+J -->> W : VerdictSubmitted
+W -> A : GET /requests/{id}/report
+A --> W : звіт і карта змін
+W -> W : хеш звіту = reportHash?
+W --> E : результат і виділена ділянка
+@enduml
