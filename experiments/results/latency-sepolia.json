@@ -1,0 +1,213 @@
+{
+ "network": "sepolia",
+ "repeats": 5,
+ "samples": [
+  {
+   "action": "issue",
+   "repeat": 1,
+   "sent": 1798211593643,
+   "seconds": 12.898,
+   "gas": 496210,
+   "hash": "0x25cc08731eff8443a66cc14faafece9eaab1df7c8f02f79978eaae68340dc6d4"
+  },
+  {
+   "action": "createRequest",
+   "repeat": 1,
+   "sent": 1798211618125,
+   "seconds": 11.673,
+   "gas": 259341,
+   "hash": "0x100ecfa170ee391184b0358f8f0646a988f19887ead5a197029e826f6bb6b610"
+  },
+  {
+   "action": "giveConsent",
+   "repeat": 1,
+   "sent": 1798211641982,
+   "seconds": 11.595,
+   "gas": 40078,
+   "hash": "0x67bc48ac957b8ad8c8e4e1fd84284b9c2d686c305c5077773f4e1ef30744b7e4"
+  },
+  {
+   "action": "submitScan",
+   "repeat": 1,
+   "sent": 1798211665878,
+   "seconds": 12.815,
+   "gas": 156070,
+   "hash": "0x464953a241e9a7a5fedbd9490c143aa96daa33537318d5bbe30973dad27fa094"
+  },
+  {
+   "action": "submitVerdict",
+   "repeat": 1,
+   "sent": 1798211689650,
+   "seconds": 12.126,
+   "gas": 151826,
+   "hash": "0xd6acc2f3775124feea1e4692a9710a7d2df70ad200a95116b999acdeabe4cd56"
+  },
+  {
+   "action": "issue",
+   "repeat": 2,
+   "sent": 1798211713470,
+   "seconds": 12.648,
+   "gas": 496198,
+   "hash": "0x41db4d106169bce1fec42d1c9f85f7b625ff544d1090f0a636a16ca075c9b470"
+  },
+  {
+   "action": "createRequest",
+   "repeat": 2,
+   "sent": 1798211749863,
+   "seconds": 13.187,
+   "gas": 259341,
+   "hash": "0xd268e19be99914b8537f09e0971e05aab6bf3bfee3bd0859ccda71e895933153"
+  },
+  {
+   "action": "giveConsent",
+   "repeat": 2,
+   "sent": 1798211774498,
+   "seconds": 12.346,
+   "gas": 40078,
+   "hash": "0x47b349362a821e71e2782785433e2f6c2402991dcfb6ec01a19c4003a80ed708"
+  },
+  {
+   "action": "submitScan",
+   "repeat": 2,
+   "sent": 1798211797854,
+   "seconds": 24.224,
+   "gas": 156058,
+   "hash": "0x9ae31a071f36e036d67cb99da5e91bf64ade5f7facbe418e3d630f25e696d0c1"
+  },
+  {
+   "action": "submitVerdict",
+   "repeat": 2,
+   "sent": 1798211833792,
+   "seconds": 25.036,
+   "gas": 151814,
+   "hash": "0x4d94a24c125b75f17709b43b4238f112dac8ea9d5d372f2182b4ca47352c4b7f"
+  },
+  {
+   "action": "issue",
+   "repeat": 3,
+   "sent": 1798211869803,
+   "seconds": 12.379,
+   "gas": 496198,
+   "hash": "0x2a711b22bc63791b08744fb7d6fbd0170fde2e951493cfd59041ab3a17fdbfe7"
+  },
+  {
+   "action": "createRequest",
+   "repeat": 3,
+   "sent": 1798211893760,
+   "seconds": 12.461,
+   "gas": 259341,
+   "hash": "0x453f20ae4b9d47f7598710e467f9ad757f04c562596ef06bb401dc2b27340175"
+  },
+  {
+   "action": "giveConsent",
+   "repeat": 3,
+   "sent": 1798211917694,
+   "seconds": 12.723,
+   "gas": 40078,
+   "hash": "0xa7d2d6c8de43ddcdbb63ee93e6af029c8a30293445f7c5852dac5ccfe5e676ab"
+  },
+  {
+   "action": "submitScan",
+   "repeat": 3,
+   "sent": 1798211941618,
+   "seconds": 12.193,
+   "gas": 156070,
+   "hash": "0x28e4165c298af3456f006172fca9479ff466a3bccb3a85fd3e8a7896768c3d16"
+  },
+  {
+   "action": "submitVerdict",
+   "repeat": 3,
+   "sent": 1798211966785,
+   "seconds": 11.646,
+   "gas": 151826,
+   "hash": "0x3e49f1024a4f8e2be730a6187e6f03444689737a7d1f1b70c72cc5b2df8a82db"
+  },
+  {
+   "action": "issue",
+   "repeat": 4,
+   "sent": 1798211990550,
+   "seconds": 11.6,
+   "gas": 496210,
+   "hash": "0xa6c4b3682c789902805ecade56350e5456d7becb0fa6c6dec3fdf111ea6686ee"
+  },
+  {
+   "action": "createRequest",
+   "repeat": 4,
+   "sent": 1798212014004,
+   "seconds": 12.117,
+   "gas": 259341,
+   "hash": "0x17d4a532209d1ce4737d7bec8387e597527cb6193431721bb7c1df90258540d3"
+  },
+  {
+   "action": "giveConsent",
+   "repeat": 4,
+   "sent": 1798212050050,
+   "seconds": 12.039,
+   "gas": 40078,
+   "hash": "0x7fb04ba5afdc58c023f476844b22f82f6f507e151570563b6d91d693f2856a61"
+  },
+  {
+   "action": "submitScan",
+   "repeat": 4,
+   "sent": 1798212073588,
+   "seconds": 11.908,
+   "gas": 156070,
+   "hash": "0xb32a9750cecc56b47429d78e4699ce366a0d7ebbed28161b7620f475eab17e72"
+  },
+  {
+   "action": "submitVerdict",
+   "repeat": 4,
+   "sent": 1798212098752,
+   "seconds": 11.252,
+   "gas": 151826,
+   "hash": "0xd6f23631896c955ad3d689155262fcf0f013b1ad1a8bcb53dfc476288b97617e"
+  },
+  {
+   "action": "issue",
+   "repeat": 5,
+   "sent": 1798212122031,
+   "seconds": 11.919,
+   "gas": 496210,
+   "hash": "0xfaa7661c5174b0af2275f8019222ee3c6b6020a4b76c41e1cd33787be3092d8d"
+  },
+  {
+   "action": "createRequest",
+   "repeat": 5,
+   "sent": 1798212146223,
+   "seconds": 12.018,
+   "gas": 259341,
+   "hash": "0xcb50cf255495b081b36d6f0d5118d79923a5cee2860bd41b0c7d1ec440b582e1"
+  },
+  {
+   "action": "giveConsent",
+   "repeat": 5,
+   "sent": 1798212170870,
+   "seconds": 22.988,
+   "gas": 40078,
+   "hash": "0x7a155a04dd01103380415d916166f593108340e1544c54849710977f0893754c"
+  },
+  {
+   "action": "submitScan",
+   "repeat": 5,
+   "sent": 1798212206739,
+   "seconds": 10.914,
+   "gas": 156070,
+   "hash": "0xdf3af55076cfd4bc7fb9d9c19831cd1ebc78fba39a931002638f621b7231a85b"
+  },
+  {
+   "action": "submitVerdict",
+   "repeat": 5,
+   "sent": 1798212229917,
+   "seconds": 12.573,
+   "gas": 151826,
+   "hash": "0x35c41fb1006ae7b24fd98981b6667f681fb9bac8d10c207d93e36786e7b4d7a4"
+  }
+ ],
+ "reads": [
+  0.10383660000000236,
+  0.08713430000000517,
+  0.09136109999998007,
+  0.0679647999999579,
+  0.0799045000000624
+ ]
+}

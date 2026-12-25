@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ContractTransactionResponse } from "ethers";
 import { ethers, network } from "hardhat";
-import { ensureFunds, isLive, loadContracts, roleAccount } from "./common";
+import { CONFIRMATIONS, ensureFunds, isLive, loadContracts, roleAccount } from "./common";
 
 const BLOCK_TIME = Number(process.env.BLOCK_TIME ?? 0);
 const REPEATS = Number(process.env.REPEATS ?? (isLive ? 5 : BLOCK_TIME ? 10 : 30));
@@ -38,9 +38,11 @@ async function main() {
   const measure = async (action: string, repeat: number, send: () => Promise<ContractTransactionResponse>) => {
     if (BLOCK_TIME) await wait(Math.random() * BLOCK_TIME * 1000); // людина натискає кнопку у випадковий момент
     const start = Date.now();
-    const receipt = (await (await send()).wait())!;
+    const response = await send();
+    const receipt = (await response.wait())!;
     samples.push({ action, repeat, sent: start, seconds: (Date.now() - start) / 1000, gas: Number(receipt.gasUsed), hash: receipt.hash });
     console.log(`${String(repeat).padStart(3)}  ${action.padEnd(14)} ${samples.at(-1)!.seconds.toFixed(2).padStart(7)} с  ${receipt.hash}`);
+    if (isLive) await response.wait(CONFIRMATIONS); // час уже записано; чекаємо, доки дані побачать усі сервери публічного вузла
     return receipt;
   };
   try {
